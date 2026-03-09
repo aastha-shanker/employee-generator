@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Random Employees</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1 class="heading"> Generate Random Employees</h1>
+  <div class="container">
+    <button class="generate" onclick="generateData()">Generate Data</button>
+    <button class="show" onclick="getEmployees()">Get Employees</button>
+  </div>
+
+
+  <br><br>
+
+<table class="table">
+<thead>
+<tr>
+  <div class="content">
+<th>Name</th>
+<th>Salary</th>
+<th>Language</th>
+<th>City</th>
+<th>Manager</th>
+</tr>
+</div>
+</thead>
+
+<tbody id="employeeTable"></tbody>
+</table>
+
+<script>
+
+function generateData(){
+  fetch("http://localhost:3000/generate")
+  .then(res => res.text())
+  .then(data=>{
+    alert(data)
+  })
+}
+
+function getEmployees(){
+
+  fetch("http://localhost:3000/employees")
+  .then(res => res.json())
+  .then(data=>{
+
+    let table = document.getElementById("employeeTable")
+    table.innerHTML = ""
+
+    data.forEach(emp => {
+
+      table.innerHTML += `
+      <tr>
+        <td>${emp.name}</td>
+        <td>${emp.salary}</td>
+        <td>${emp.language}</td>
+        <td>${emp.city}</td>
+        <td>${emp.isManager}</td>
+      </tr>
+      `
+
+    })
+
+  })
+
+}
+
+</script>
+
+</body>
+</html>

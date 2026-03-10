@@ -8,7 +8,7 @@ app.use(express.json())
 app.use(cors())
 
 // connect mongodb
-mongoose.connect("mongodb://127.0.0.1:27017/company")
+mongoose.connect(process.env.MONGO_URI)
 
 // schema
 const employeeSchema = new mongoose.Schema({
@@ -58,6 +58,8 @@ app.get("/employees", async (req,res)=>{
   res.json(employees)
 })
 
-app.listen(3000, ()=>{
-  console.log("Server running on port 3000")
+const PORT = process.env.PORT || 3000
+
+app.listen(PORT, ()=>{
+  console.log("Server running on port", PORT)
 })
